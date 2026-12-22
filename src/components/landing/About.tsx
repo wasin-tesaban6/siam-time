@@ -17,12 +17,12 @@ export function About() {
           <h3 className="text-xl">{t.about.levelsTitle}</h3>
           <dl className="mt-4 border-b border-stone/50">
             {levels.map((level) => (
-              <div key={level} className="grid grid-cols-[2.5rem_1fr] border-t border-stone/50 py-4">
-                <ConfidenceMark level={level} className="mt-1.5 size-5 text-gold-deep" />
-                <div>
-                  <dt className="font-medium">{t.confidence[level].label}</dt>
-                  <dd className="text-stone-deep">{t.confidence[level].description}</dd>
-                </div>
+              <div key={level} className="border-t border-stone/50 py-4 pl-10">
+                <dt className="relative font-medium">
+                  <ConfidenceMark level={level} className="absolute -left-10 top-1.5 size-5 text-gold-deep" />
+                  {t.confidence[level].label}
+                </dt>
+                <dd className="text-stone-deep">{t.confidence[level].description}</dd>
               </div>
             ))}
           </dl>

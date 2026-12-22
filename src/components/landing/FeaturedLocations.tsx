@@ -14,7 +14,10 @@ function Item({ location, large = false }: { location: HistoricalLocation; large
         />
       </div>
       <h3 className={`mt-4 group-hover:text-gold-deep ${large ? "text-2xl md:text-3xl" : "text-xl"}`}>{localize(location.name)}</h3>
-      <p className="text-stone-deep">{location.period}</p>
+      <p className="text-stone-deep">
+        {location.period}
+        {location.models.length > 0 && <span className="font-medium text-gold-deep"> · {getMessages().featured.has3d}</span>}
+      </p>
       {large && <p className="mt-2 max-w-prose">{localize(location.summary)}</p>}
     </Link>
   );

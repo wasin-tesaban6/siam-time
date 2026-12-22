@@ -120,7 +120,7 @@ export default function ProvinceMap({ locations, selectedLocationId, provinceCod
       const active = l.id === selectedLocationId;
       button.type = "button";
       button.className = "site-marker";
-      button.setAttribute("aria-label", localize(l.name));
+      button.setAttribute("aria-label", `${localize(l.name)} ${localize(getProvince(l.provinceCode).name)}`);
       button.setAttribute("aria-pressed", String(active));
       button.innerHTML = '<span class="site-marker-dot"></span>';
       const label = document.createElement("span");
