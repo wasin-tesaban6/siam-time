@@ -4,28 +4,31 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Chronology } from "@/components/location/Chronology";
 import { ViewerStage } from "@/components/location/ViewerStage";
-import { getEra, getLocation, getProvince, getSources, locations } from "@/data";
+import { getProvince, pickEras, pickSources } from "@/data";
+import { getCatalog } from "@/data/catalog";
 import { getMessages, localize } from "@/i18n";
 
-export const dynamicParams = false;
+export const revalidate = 600;
 
-export function generateStaticParams() {
-  return locations.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getCatalog()).locations.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/locations/[slug]">): Promise<Metadata> {
-  const location = getLocation((await params).slug);
+  const { slug } = await params;
+  const location = (await getCatalog()).locations.find((l) => l.slug === slug);
   return location ? { title: localize(location.name), description: localize(location.summary) } : {};
 }
 
 export default async function LocationPage({ params }: PageProps<"/locations/[slug]">) {
-  const location = getLocation((await params).slug);
+  const [{ slug }, { eras, sources, locations }] = await Promise.all([params, getCatalog()]);
+  const location = locations.find((l) => l.slug === slug);
   if (!location) notFound();
   const t = getMessages().location;
 
   const facts = [
     { label: t.province, value: localize(getProvince(location.provinceCode).name) },
-    { label: t.era, value: location.eraIds.map((id) => localize(getEra(id).name)).join(", ") },
+    { label: t.era, value: pickEras(eras, location.eraIds).map((e) => localize(e.name)).join(", ") },
     { label: t.period, value: location.period },
     {
       label: t.coordinates,
@@ -78,7 +81,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <section className="bg-navy py-16 text-cream md:py-24">
         <div className="shell">
           <h2 className="mb-8 text-3xl">{t.chronology}</h2>
-          <Chronology events={location.events} />
+          <Chronology events={location.events} sources={sources} />
         </div>
       </section>
 
@@ -94,7 +97,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
           <div>
             <h2 className="text-3xl">{t.sources}</h2>
             <ol className="mt-4 border-b border-stone/50">
-              {getSources(location.sourceIds).map((s) => (
+              {pickSources(sources, location.sourceIds).map((s) => (
                 <li key={s.id} className="border-t border-stone/50 py-4">
                   <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-gold underline-offset-4 hover:text-gold-deep">
                     {s.title}
@@ -106,7 +109,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
           </div>
         </div>
       </section>
-      <SiteFooter />
+      <SiteFooter locations={locations} />
     </>
   );
 }

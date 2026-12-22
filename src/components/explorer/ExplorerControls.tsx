@@ -1,18 +1,19 @@
 "use client";
 
-import { eras, type EraId } from "@/data";
+import type { Era } from "@/data";
 import { getMessages, localize } from "@/i18n";
 
 interface Props {
+  eras: Era[];
   query: string;
-  eraId: EraId | null;
+  eraId: string | null;
   onQuery: (value: string) => void;
-  onEra: (value: EraId | null) => void;
+  onEra: (value: string | null) => void;
 }
 
-export function ExplorerControls({ query, eraId, onQuery, onEra }: Props) {
+export function ExplorerControls({ eras, query, eraId, onQuery, onEra }: Props) {
   const t = getMessages().explorer;
-  const options: { id: EraId | null; label: string }[] = [
+  const options: { id: string | null; label: string }[] = [
     { id: null, label: t.allEras },
     ...eras.map((e) => ({ id: e.id, label: localize(e.name) })),
   ];

@@ -1,9 +1,9 @@
-import { locations } from "@/data";
+import type { HistoricalLocation } from "@/data";
 import { getMessages, localize } from "@/i18n";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { Logo } from "./Logo";
 
-export function SiteFooter() {
+export function SiteFooter({ locations }: { locations: HistoricalLocation[] }) {
   const t = getMessages();
   return (
     <footer className="bg-charcoal py-14 text-cream">

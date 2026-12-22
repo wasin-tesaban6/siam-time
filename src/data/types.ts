@@ -21,8 +21,6 @@ export interface Province {
   bounds: [number, number, number, number];
 }
 
-export type EraId = "hariphunchai" | "sukhothai" | "lanna" | "ayutthaya";
-
 export interface Source {
   id: string;
   title: string;
@@ -31,7 +29,7 @@ export interface Source {
 }
 
 export interface Era {
-  id: EraId;
+  id: string;
   name: LocalizedText;
   /** ช่วงเวลาเป็นข้อความที่แสดงต่อผู้ใช้ */
   period: string;
@@ -77,7 +75,7 @@ export interface HistoricalLocation {
   latitude: number;
   longitude: number;
   coordinateNote: string;
-  eraIds: EraId[];
+  eraIds: string[];
   /** ช่วงเวลาหลักของสถานที่ */
   period: string;
   summary: LocalizedText;
@@ -89,7 +87,29 @@ export interface HistoricalLocation {
   events: HistoricalEvent[];
   photo: CommonsPhoto;
   sourceIds: string[];
-  /** null = ยังไม่มีโมเดล */
-  currentModelUrl: string | null;
-  historicalModelUrl: string | null;
+  /** ว่าง = ยังไม่มีโมเดล */
+  models: ModelState[];
+}
+
+/** โมเดล 3 มิติของช่วงเวลาหนึ่ง */
+export interface ModelState {
+  id: string;
+  kind: "current" | "historical";
+  startBE: number;
+  /** null = ถึงปัจจุบัน */
+  endBE: number | null;
+  yearLabel: string;
+  label: LocalizedText;
+  description: LocalizedText;
+  url: string;
+  /** รุ่นเบาสำหรับมือถือ */
+  liteUrl: string;
+  confidence: ConfidenceLevel;
+  sourceIds: string[];
+}
+
+export interface Catalog {
+  sources: Source[];
+  eras: Era[];
+  locations: HistoricalLocation[];
 }

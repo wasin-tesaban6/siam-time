@@ -1,21 +1,8 @@
-import { eras } from "./eras";
-import { locations } from "./locations";
 import { provinces } from "./provinces";
-import { sources } from "./sources";
-import type { Era, EraId, HistoricalLocation, Province, Source } from "./types";
+import type { Era, HistoricalLocation, Province, Source } from "./types";
 
-export { eras, locations, provinces, sources };
+export { provinces };
 export type * from "./types";
-
-export function getLocation(slug: string): HistoricalLocation | undefined {
-  return locations.find((l) => l.slug === slug);
-}
-
-export function getEra(id: EraId): Era {
-  const era = eras.find((e) => e.id === id);
-  if (!era) throw new Error(`Unknown era: ${id}`);
-  return era;
-}
 
 export function getProvince(code: string): Province {
   const province = provinces.find((p) => p.code === code);
@@ -27,21 +14,17 @@ export function isProvinceCode(value: unknown): value is string {
   return provinces.some((p) => p.code === value);
 }
 
-export function isEraId(value: unknown): value is EraId {
-  return eras.some((e) => e.id === value);
+export function pickEras(eras: Era[], ids: string[]): Era[] {
+  return ids.flatMap((id) => eras.find((e) => e.id === id) ?? []);
 }
 
-export function getSources(ids: string[]): Source[] {
-  return ids.map((id) => {
-    const source = sources.find((s) => s.id === id);
-    if (!source) throw new Error(`Unknown source: ${id}`);
-    return source;
-  });
+export function pickSources(sources: Source[], ids: string[]): Source[] {
+  return ids.flatMap((id) => sources.find((s) => s.id === id) ?? []);
 }
 
 export interface LocationFilter {
   query?: string;
-  eraId?: EraId | null;
+  eraId?: string | null;
   provinceCode?: string | null;
 }
 

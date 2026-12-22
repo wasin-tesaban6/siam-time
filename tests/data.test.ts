@@ -1,18 +1,24 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { eras, filterLocations, getEra, getProvince, getSources, isEraId, locations, provinces, searchProvinces, sources } from "@/data";
+import { filterLocations, getProvince, provinces, searchProvinces } from "@/data";
+import { eras } from "@/data/eras";
+import { locations } from "@/data/locations";
+import { parseCatalog } from "@/data/schema";
+import { sources } from "@/data/sources";
 
 describe("ข้อมูลประวัติศาสตร์", () => {
-  it("ทุกสถานที่ เหตุการณ์ และยุคต้องมีแหล่งอ้างอิงที่มีอยู่จริงในระบบ", () => {
-    for (const era of eras) expect(getSources(era.sourceIds).length).toBeGreaterThan(0);
-    for (const l of locations) {
-      expect(getSources(l.sourceIds).length).toBeGreaterThan(0);
-      l.eraIds.forEach(getEra);
-      for (const e of l.events) {
-        expect(e.sourceIds.length, `${l.slug} ${e.dateLabel}`).toBeGreaterThan(0);
-        for (const id of e.sourceIds) expect(l.sourceIds, `${l.slug} ${id}`).toContain(id);
-      }
-    }
+  it("ผ่านการตรวจรูปแบบ และทุกการอ้างอิงมีอยู่จริง", () => {
+    expect(parseCatalog({ sources, eras, locations }).locations).toEqual(locations);
+    for (const l of locations)
+      for (const item of [...l.events, ...l.models])
+        for (const id of item.sourceIds) expect(l.sourceIds, `${l.slug} ${id}`).toContain(id);
+  });
+
+  it("ปฏิเสธข้อมูลที่ไม่มีแหล่งอ้างอิงหรือมีลิงก์อันตราย", () => {
+    const [first] = locations;
+    expect(() => parseCatalog({ sources, eras, locations: [{ ...first, sourceIds: [] }] })).toThrow();
+    expect(() => parseCatalog({ sources, eras, locations: [{ ...first, sourceIds: ["missing"] }] })).toThrow();
+    expect(() => parseCatalog({ sources: [{ ...sources[0], url: "javascript:alert(1)" }], eras, locations })).toThrow();
   });
 
   it("id และ slug ไม่ซ้ำ", () => {
@@ -81,11 +87,5 @@ describe("การค้นหา", () => {
     expect(slugs({ eraId: "lanna" })).toEqual(["wat-phra-that-hariphunchai"]);
     expect(slugs({ eraId: "ayutthaya", query: "สุโขทัย" })).toEqual([]);
     expect(slugs({})).toHaveLength(locations.length);
-  });
-
-  it("ตรวจค่ายุคจาก URL", () => {
-    expect(isEraId("sukhothai")).toBe(true);
-    expect(isEraId("<script>")).toBe(false);
-    expect(isEraId(["lanna"])).toBe(false);
   });
 });

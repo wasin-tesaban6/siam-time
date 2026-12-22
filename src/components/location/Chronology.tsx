@@ -1,8 +1,8 @@
-import { getSources, type HistoricalEvent } from "@/data";
+import { pickSources, type HistoricalEvent, type Source } from "@/data";
 import { getMessages, localize } from "@/i18n";
 import { ConfidenceLabel } from "@/components/ui/Confidence";
 
-export function Chronology({ events }: { events: HistoricalEvent[] }) {
+export function Chronology({ events, sources }: { events: HistoricalEvent[]; sources: Source[] }) {
   const t = getMessages().location;
   return (
     <ol className="border-b border-navy-line">
@@ -16,7 +16,7 @@ export function Chronology({ events }: { events: HistoricalEvent[] }) {
               <p className="mt-1 max-w-prose">{localize(event.description)}</p>
               <p className="mt-2 text-sm text-stone">
                 {t.sources}:{" "}
-                {getSources(event.sourceIds).map((s, i) => (
+                {pickSources(sources, event.sourceIds).map((s, i) => (
                   <span key={s.id}>
                     {i > 0 && ", "}
                     <a className="underline underline-offset-4 hover:text-cream" href={s.url} target="_blank" rel="noreferrer">

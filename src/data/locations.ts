@@ -84,8 +84,7 @@ export const locations: HistoricalLocation[] = [
       licenseUrl: CC_BY_SA_3,
     },
     sourceIds: ["najua-prasat-thong", "najua-founding", "prd-ayutthaya", "unesco-ayutthaya", "unesco-silkroad"],
-    currentModelUrl: null,
-    historicalModelUrl: null,
+    models: [],
   },
   {
     id: "loc-sukhothai-mahathat",
@@ -149,8 +148,7 @@ export const locations: HistoricalLocation[] = [
       licenseUrl: CC_BY_4,
     },
     sourceIds: ["fad-sukhothai", "silpa-excavation"],
-    currentModelUrl: null,
-    historicalModelUrl: null,
+    models: [],
   },
   {
     id: "loc-hariphunchai",
@@ -222,7 +220,6 @@ export const locations: HistoricalLocation[] = [
       licenseUrl: CC_BY_4,
     },
     sourceIds: ["payap-hariphunchai", "mgr-hariphunchai"],
-    currentModelUrl: null,
-    historicalModelUrl: null,
+    models: [],
   },
 ];

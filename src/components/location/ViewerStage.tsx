@@ -1,14 +1,12 @@
 import type { HistoricalLocation } from "@/data";
-import { getMessages, localize } from "@/i18n";
+import { localize } from "@/i18n";
 import { CommonsPhoto } from "@/components/ui/CommonsPhoto";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 
 /**
- * พื้นที่หลักของหน้าสถานที่ ตอนนี้แสดงภาพถ่ายปัจจุบัน
- * Phase 4 จะแทนภาพด้วยตัวแสดงโมเดล 3 มิติเมื่อ currentModelUrl มีค่า
+ * พื้นที่หลักของหน้าสถานที่ แสดงภาพถ่ายปัจจุบันสำหรับสถานที่ที่ยังไม่มีโมเดล 3 มิติ
  */
 export function ViewerStage({ location }: { location: HistoricalLocation }) {
-  const t = getMessages().location;
   return (
     <figure className="bg-navy text-cream">
       <CommonsPhoto photo={location.photo} sizes="100vw" priority className="h-[52svh] min-h-72 w-full object-[50%_60%] md:h-[68svh]" />
@@ -16,7 +14,6 @@ export function ViewerStage({ location }: { location: HistoricalLocation }) {
         <span>{localize(location.photo.caption)}</span>
         <PhotoCredit photo={location.photo} />
       </figcaption>
-      {location.currentModelUrl === null && <p className="sr-only">{t.viewerPending}</p>}
     </figure>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { eras, getSources, locations, type EraId } from "@/data";
+import { pickSources, type Catalog } from "@/data";
 import { getMessages, localize } from "@/i18n";
 
 const AXIS_START = 1600;
@@ -10,11 +10,11 @@ const AXIS_END = 2400;
 const TICKS = [1600, 1800, 2000, 2200, 2400];
 const position = (year: number) => ((year - AXIS_START) / (AXIS_END - AXIS_START)) * 100;
 
-export function ErasSection() {
+export function ErasSection({ eras, sources, locations }: Catalog) {
   const t = getMessages().eras;
-  const [selectedId, setSelectedId] = useState<EraId>("ayutthaya");
-  const selected = eras.find((e) => e.id === selectedId)!;
-  const related = locations.filter((l) => l.eraIds.includes(selectedId));
+  const [selectedId, setSelectedId] = useState(eras[eras.length - 1].id);
+  const selected = eras.find((e) => e.id === selectedId) ?? eras[0];
+  const related = locations.filter((l) => l.eraIds.includes(selected.id));
 
   return (
     <section id="eras" className="bg-navy py-20 text-cream md:py-28">
@@ -77,7 +77,7 @@ export function ErasSection() {
             <p className="mt-4 max-w-prose">{localize(selected.description)}</p>
             <p className="mt-4 text-sm text-stone">
               {getMessages().location.sources}:{" "}
-              {getSources(selected.sourceIds).map((s, i) => (
+              {pickSources(sources, selected.sourceIds).map((s, i) => (
                 <span key={s.id}>
                   {i > 0 && ", "}
                   <a className="underline underline-offset-4 hover:text-cream" href={s.url} target="_blank" rel="noreferrer">

@@ -3,7 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Map as MapLibre, Marker, setWorkerUrl, type LngLatBoundsLike } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
-import { getProvince, locations as allLocations, provinces } from "@/data";
+import { getProvince, provinces } from "@/data";
 import { getMessages, localize } from "@/i18n";
 import { colors, PROVINCES_URL, THAILAND_BOUNDS, type MapProps } from "./map-types";
 
@@ -11,7 +11,6 @@ setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 const LABEL_ZOOM = 6.6;
 const SOURCE = "provinces";
-const codesWithSites = [...new Set(allLocations.map((l) => l.provinceCode))];
 const motion = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900);
 
 export default function ProvinceMap({ locations, selectedLocationId, provinceCode, onSelectLocation, onSelectProvince, onError }: MapProps & { onError: () => void }) {
@@ -46,7 +45,7 @@ export default function ProvinceMap({ locations, selectedLocationId, provinceCod
                   "case",
                   ["boolean", ["feature-state", "selected"], false], colors.selected,
                   ["boolean", ["feature-state", "hover"], false], colors.hover,
-                  ["in", ["get", "code"], ["literal", codesWithSites]], colors.landWithSites,
+                  ["boolean", ["feature-state", "hasSites"], false], colors.landWithSites,
                   colors.land,
                 ],
               },
@@ -134,7 +133,12 @@ export default function ProvinceMap({ locations, selectedLocationId, provinceCod
       });
       return new Marker({ element: button, anchor: "left", offset: [-22, 0] }).setLngLat([l.longitude, l.latitude]).addTo(map);
     });
-    return () => markers.forEach((m) => m.remove());
+    const codes = [...new Set(locations.map((l) => l.provinceCode))];
+    for (const id of codes) map.setFeatureState({ source: SOURCE, id }, { hasSites: true });
+    return () => {
+      markers.forEach((m) => m.remove());
+      if (map.getSource(SOURCE)) for (const id of codes) map.setFeatureState({ source: SOURCE, id }, { hasSites: false });
+    };
   }, [map, locations, selectedLocationId]);
 
   // จังหวัดที่เลือก

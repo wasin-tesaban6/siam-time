@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type PointerEvent } from "react";
-import { filterLocations, locations, searchProvinces, type EraId } from "@/data";
+import { filterLocations, searchProvinces, type Era, type HistoricalLocation } from "@/data";
 import { getMessages } from "@/i18n";
 import { ExplorerControls } from "./ExplorerControls";
 import { InformationPanel } from "./InformationPanel";
@@ -9,10 +9,17 @@ import { ThailandMap } from "./ThailandMap";
 
 const DRAG_THRESHOLD = 36;
 
-export function ExplorerShell({ initialEra, initialProvince }: { initialEra: EraId | null; initialProvince: string | null }) {
+interface Props {
+  eras: Era[];
+  locations: HistoricalLocation[];
+  initialEra: string | null;
+  initialProvince: string | null;
+}
+
+export function ExplorerShell({ eras, locations, initialEra, initialProvince }: Props) {
   const t = getMessages().explorer;
   const [query, setQuery] = useState("");
-  const [eraId, setEraId] = useState<EraId | null>(initialEra);
+  const [eraId, setEraId] = useState<string | null>(initialEra);
   const [provinceCode, setProvinceCode] = useState<string | null>(initialProvince);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(initialProvince !== null);
@@ -20,7 +27,7 @@ export function ExplorerShell({ initialEra, initialProvince }: { initialEra: Era
   const dragged = useRef(false);
 
   // แผนที่แสดงทุกจุดที่ผ่านตัวกรอง ส่วนแผงข้อมูลจำกัดตามจังหวัดที่เลือก
-  const visible = useMemo(() => filterLocations(locations, { query, eraId }), [query, eraId]);
+  const visible = useMemo(() => filterLocations(locations, { query, eraId }), [locations, query, eraId]);
   const results = useMemo(() => filterLocations(visible, { provinceCode }), [visible, provinceCode]);
   const provinceResults = useMemo(() => searchProvinces(query), [query]);
   // ถ้าตัวกรองตัดสถานที่ที่เลือกอยู่ออก ให้กลับไปแสดงรายชื่อ
@@ -61,7 +68,7 @@ export function ExplorerShell({ initialEra, initialProvince }: { initialEra: Era
       <section className="flex h-full min-w-0 flex-col pb-26 lg:pb-0">
         <h1 className="sr-only">{t.title}</h1>
         <div className="border-b border-navy-line p-4 pb-1 md:px-6 lg:max-w-none">
-          <ExplorerControls query={query} eraId={eraId} onQuery={setQuery} onEra={setEraId} />
+          <ExplorerControls eras={eras} query={query} eraId={eraId} onQuery={setQuery} onEra={setEraId} />
         </div>
         <div className="relative min-h-0 flex-1">
           <ThailandMap
@@ -110,6 +117,8 @@ export function ExplorerShell({ initialEra, initialProvince }: { initialEra: Era
         </p>
         <div id="explorer-panel" className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8 lg:visible ${sheetOpen ? "visible" : "invisible"}`}>
           <InformationPanel
+            eras={eras}
+            locations={locations}
             results={results}
             provinceResults={provinceResults}
             provinceCode={provinceCode}

@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { getEra, getProvince, locations, type HistoricalLocation, type Province } from "@/data";
+import { getProvince, pickEras, type Era, type HistoricalLocation, type Province } from "@/data";
 import { getMessages, localize } from "@/i18n";
 import { CommonsPhoto } from "@/components/ui/CommonsPhoto";
 
 const linkStyle = "min-h-11 text-gold-deep underline underline-offset-8";
 
 interface Props {
+  eras: Era[];
+  locations: HistoricalLocation[];
   results: HistoricalLocation[];
   provinceResults: Province[];
   provinceCode: string | null;
@@ -32,7 +34,7 @@ function LocationList({ items, onSelect }: { items: HistoricalLocation[]; onSele
   );
 }
 
-export function InformationPanel({ results, provinceResults, provinceCode, selected, onSelectLocation, onSelectProvince, onReset }: Props) {
+export function InformationPanel({ eras, locations, results, provinceResults, provinceCode, selected, onSelectLocation, onSelectProvince, onReset }: Props) {
   const t = getMessages().explorer;
 
   if (selected) {
@@ -45,7 +47,7 @@ export function InformationPanel({ results, provinceResults, provinceCode, selec
         <h2 className="mt-4 text-2xl">{localize(selected.name)}</h2>
         <p className="text-stone-deep">{t.provinceHeading(localize(getProvince(selected.provinceCode).name))}</p>
         <p className="text-stone-deep">
-          {selected.eraIds.map((id) => localize(getEra(id).name)).join(", ")} · {selected.period}
+          {pickEras(eras, selected.eraIds).map((e) => localize(e.name)).join(", ")} · {selected.period}
         </p>
         <p className="mt-3">{localize(selected.summary)}</p>
         <Link href={`/locations/${selected.slug}`} className="mt-5 block bg-navy px-6 py-3.5 text-center font-medium text-cream hover:bg-gold-deep">
