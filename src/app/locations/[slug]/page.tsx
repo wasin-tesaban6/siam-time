@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Chronology } from "@/components/location/Chronology";
 import { ViewerStage } from "@/components/location/ViewerStage";
+import { LocationViewer } from "@/components/viewer/LocationViewer";
 import { getProvince, pickEras, pickSources } from "@/data";
 import { getCatalog } from "@/data/catalog";
 import { getMessages, localize } from "@/i18n";
@@ -25,6 +26,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
   const location = locations.find((l) => l.slug === slug);
   if (!location) notFound();
   const t = getMessages().location;
+  const hasModels = location.models.length > 0;
 
   const facts = [
     { label: t.province, value: localize(getProvince(location.provinceCode).name) },
@@ -39,7 +41,11 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
 
   return (
     <>
-      <ViewerStage location={location} />
+      {hasModels ? (
+        <LocationViewer name={localize(location.name)} models={location.models} sources={pickSources(sources, location.sourceIds)} />
+      ) : (
+        <ViewerStage location={location} priority />
+      )}
 
       <div className="shell py-10 md:py-16">
         <Link href="/explore" className="inline-flex min-h-11 items-center text-gold-deep underline underline-offset-8">
@@ -85,12 +91,24 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         </div>
       </section>
 
+      {hasModels && (
+        <section aria-label={t.photo}>
+          <ViewerStage location={location} />
+        </section>
+      )}
+
       <section className="py-16 md:py-24">
         <div className="shell grid gap-12 md:grid-cols-2 md:gap-20">
           <div>
             <h2 className="text-3xl">{t.viewer}</h2>
-            <p className="mt-4 font-medium">{t.viewerPending}</p>
-            <p className="max-w-prose">{t.viewerPendingBody}</p>
+            {hasModels ? (
+              <p className="mt-4 max-w-prose">{t.viewerReady}</p>
+            ) : (
+              <>
+                <p className="mt-4 font-medium">{t.viewerPending}</p>
+                <p className="max-w-prose">{t.viewerPendingBody}</p>
+              </>
+            )}
             <h3 className="mt-8 text-xl">{t.basis}</h3>
             <p className="mt-2 max-w-prose">{localize(location.reconstructionBasis)}</p>
           </div>

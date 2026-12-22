@@ -115,3 +115,10 @@
     .site-marker-dot { pointer-events: auto; }
   }
 }
+
+@layer components {
+  .viewer-progress { appearance: none; background: var(--color-navy-line); }
+  .viewer-progress::-webkit-progress-bar { background: var(--color-navy-line); }
+  .viewer-progress::-webkit-progress-value { background: var(--color-gold); }
+  .viewer-progress::-moz-progress-bar { background: var(--color-gold); }
+}
