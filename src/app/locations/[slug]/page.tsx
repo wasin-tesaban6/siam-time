@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Chronology } from "@/components/location/Chronology";
 import { ViewerStage } from "@/components/location/ViewerStage";
-import { getEra, getLocation, getSources, locations } from "@/data";
+import { getEra, getLocation, getProvince, getSources, locations } from "@/data";
 import { getMessages, localize } from "@/i18n";
 
 export const dynamicParams = false;
@@ -24,7 +24,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
   const t = getMessages().location;
 
   const facts = [
-    { label: t.province, value: localize(location.province) },
+    { label: t.province, value: localize(getProvince(location.provinceCode).name) },
     { label: t.era, value: location.eraIds.map((id) => localize(getEra(id).name)).join(", ") },
     { label: t.period, value: location.period },
     {

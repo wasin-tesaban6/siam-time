@@ -11,6 +11,16 @@ export interface LocalizedText {
  */
 export type ConfidenceLevel = "VERIFIED" | "RECONSTRUCTED" | "INTERPRETATIVE";
 
+export interface Province {
+  /** รหัส ISO 3166-2 เช่น "TH-14" */
+  code: string;
+  name: LocalizedText;
+  /** จุดวางชื่อ [ลองจิจูด, ละติจูด] */
+  label: [number, number];
+  /** [ตะวันตก, ใต้, ตะวันออก, เหนือ] */
+  bounds: [number, number, number, number];
+}
+
 export type EraId = "hariphunchai" | "sukhothai" | "lanna" | "ayutthaya";
 
 export interface Source {
@@ -63,7 +73,7 @@ export interface HistoricalLocation {
   id: string;
   slug: string;
   name: LocalizedText;
-  province: LocalizedText;
+  provinceCode: string;
   latitude: number;
   longitude: number;
   coordinateNote: string;

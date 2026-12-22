@@ -18,8 +18,8 @@ export function ExplorerControls({ query, eraId, onQuery, onEra }: Props) {
   ];
 
   return (
-    <div className="space-y-2">
-      <div className="relative">
+    <div className="lg:flex lg:items-center lg:gap-6">
+      <div className="relative lg:w-80 lg:shrink-0">
         <label htmlFor="explorer-search" className="sr-only">
           {t.search}
         </label>
@@ -41,14 +41,14 @@ export function ExplorerControls({ query, eraId, onQuery, onEra }: Props) {
           </button>
         )}
       </div>
-      <div role="group" aria-label={t.eraFilter} className="flex flex-wrap gap-x-1">
+      <div role="group" aria-label={t.eraFilter} className="-mx-4 flex gap-x-1 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0">
         {options.map((o) => (
           <button
             key={o.id ?? "all"}
             type="button"
             aria-pressed={eraId === o.id}
             onClick={() => onEra(o.id)}
-            className={`min-h-11 border-b-2 px-2.5 ${eraId === o.id ? "border-gold text-gold" : "border-transparent text-stone hover:text-cream"}`}
+            className={`min-h-11 shrink-0 border-b-2 px-2.5 ${eraId === o.id ? "border-gold text-gold" : "border-transparent text-stone hover:text-cream"}`}
           >
             {o.label}
           </button>

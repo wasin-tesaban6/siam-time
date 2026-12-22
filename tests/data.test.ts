@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { eras, filterLocations, getEra, getSources, isEraId, locations, sources } from "@/data";
+import { eras, filterLocations, getEra, getProvince, getSources, isEraId, locations, provinces, searchProvinces, sources } from "@/data";
 
 describe("ข้อมูลประวัติศาสตร์", () => {
   it("ทุกสถานที่ เหตุการณ์ และยุคต้องมีแหล่งอ้างอิงที่มีอยู่จริงในระบบ", () => {
@@ -27,6 +28,42 @@ describe("ข้อมูลประวัติศาสตร์", () => {
       expect(l.longitude).toBeLessThan(105.8);
     }
     for (const e of eras) expect(e.startBE).toBeLessThan(e.endBE);
+  });
+});
+
+describe("แผนที่จังหวัด", () => {
+  interface Feature { properties: { code: string }; geometry: { type: string; coordinates: number[][][] | number[][][][] } }
+  const geo = JSON.parse(readFileSync("public/geo/thailand-provinces.geojson", "utf8")) as { features: Feature[] };
+
+  const contains = (f: Feature, lon: number, lat: number) => {
+    const polygons = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) as number[][][][];
+    return polygons.some(([ring]) => {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    });
+  };
+
+  it("มีครบ 77 จังหวัดและรหัสตรงกับ GeoJSON", () => {
+    expect(provinces).toHaveLength(77);
+    expect(new Set(provinces.map((p) => p.name.th)).size).toBe(77);
+    expect(geo.features.map((f) => f.properties.code).sort()).toEqual(provinces.map((p) => p.code).sort());
+  });
+
+  it("จุดสถานที่และจุดวางชื่ออยู่ในขอบเขตจังหวัดของตัวเอง", () => {
+    const shape = (code: string) => geo.features.find((f) => f.properties.code === code)!;
+    for (const l of locations) expect(contains(shape(l.provinceCode), l.longitude, l.latitude), l.slug).toBe(true);
+    for (const p of provinces) expect(contains(shape(p.code), ...p.label), p.name.th).toBe(true);
+  });
+
+  it("ค้นหาจังหวัดได้ทั้งไทยและอังกฤษ", () => {
+    expect(searchProvinces("เชียง").map((p) => p.name.en)).toEqual(["Chiang Mai", "Chiang Rai"]);
+    expect(searchProvinces("phuket")).toEqual([getProvince("TH-83")]);
+    expect(searchProvinces("  ")).toEqual([]);
   });
 });
 

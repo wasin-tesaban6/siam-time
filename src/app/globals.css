@@ -70,3 +70,48 @@
   html { scroll-behavior: auto; }
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* แผนที่: ชื่อจังหวัดและจุดสถานที่เป็น HTML จึงใช้ฟอนต์ไทยของเว็บได้ */
+@layer components {
+  .province-name {
+    pointer-events: none;
+    color: var(--color-stone);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0 !important;
+    text-shadow: 0 0 3px var(--color-navy), 0 0 3px var(--color-navy);
+  }
+  .show-province-names .province-name { opacity: 1 !important; }
+  .site-marker {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-gold);
+    z-index: 1;
+  }
+  .site-marker-dot { width: 44px; height: 44px; display: grid; place-items: center; }
+  .site-marker-dot::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    rotate: 45deg;
+    background: var(--color-gold);
+    border: 2px solid var(--color-navy);
+  }
+  .site-marker[aria-pressed="true"] .site-marker-dot::before { background: var(--color-cream); outline: 2px solid var(--color-gold); }
+  .site-marker-name {
+    margin-left: -6px;
+    padding-inline: 0.35rem;
+    background: var(--color-navy);
+    color: var(--color-cream);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 25rem) {
+    .site-marker-name { pointer-events: none; font-size: 0.875rem; }
+    .site-marker { pointer-events: none; }
+    .site-marker-dot { pointer-events: auto; }
+  }
+}
