@@ -1,0 +1,85 @@
+/** ข้อความหลายภาษา: ไทยจำเป็นเสมอ อังกฤษเติมภายหลังได้ */
+export interface LocalizedText {
+  th: string;
+  en?: string;
+}
+
+/**
+ * VERIFIED        มีหลักฐานสนับสนุนชัดเจน
+ * RECONSTRUCTED   แบบจำลองจากหลักฐานและการศึกษาทางวิชาการ
+ * INTERPRETATIVE  การตีความ หรือส่วนที่ยังไม่มีหลักฐานชัดเจน
+ */
+export type ConfidenceLevel = "VERIFIED" | "RECONSTRUCTED" | "INTERPRETATIVE";
+
+export type EraId = "hariphunchai" | "sukhothai" | "lanna" | "ayutthaya";
+
+export interface Source {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+}
+
+export interface Era {
+  id: EraId;
+  name: LocalizedText;
+  /** ช่วงเวลาเป็นข้อความที่แสดงต่อผู้ใช้ */
+  period: string;
+  /** ปี พ.ศ. ใช้วาดแถบเวลาเท่านั้น */
+  startBE: number;
+  endBE: number;
+  /** true = ขอบเขตโดยประมาณ */
+  approximate: boolean;
+  description: LocalizedText;
+  sourceIds: string[];
+}
+
+export interface HistoricalEvent {
+  /** ปี พ.ศ. ใช้เรียงลำดับ */
+  yearBE: number;
+  /** ข้อความวันเวลาที่แสดง เช่น "ราวพุทธศตวรรษที่ 17" */
+  dateLabel: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  confidence: ConfidenceLevel;
+  sourceIds: string[];
+}
+
+export interface CommonsPhoto {
+  /** ชื่อไฟล์บน Wikimedia Commons */
+  file: string;
+  /** โฟลเดอร์ hash ของไฟล์ เช่น "8/8d" */
+  hash: string;
+  width: number;
+  height: number;
+  alt: LocalizedText;
+  caption: LocalizedText;
+  author: string;
+  license: string;
+  licenseUrl: string;
+}
+
+export interface HistoricalLocation {
+  id: string;
+  slug: string;
+  name: LocalizedText;
+  province: LocalizedText;
+  latitude: number;
+  longitude: number;
+  coordinateNote: string;
+  eraIds: EraId[];
+  /** ช่วงเวลาหลักของสถานที่ */
+  period: string;
+  summary: LocalizedText;
+  history: LocalizedText[];
+  significance: LocalizedText;
+  currentCondition: LocalizedText;
+  /** สิ่งที่หลักฐานบอกได้เกี่ยวกับรูปแบบในอดีต */
+  reconstructionBasis: LocalizedText;
+  events: HistoricalEvent[];
+  photo: CommonsPhoto;
+  sourceIds: string[];
+  /** null = ยังไม่มีโมเดล */
+  currentModelUrl: string | null;
+  historicalModelUrl: string | null;
+}

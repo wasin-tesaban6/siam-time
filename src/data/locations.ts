@@ -1,0 +1,228 @@
+import type { HistoricalLocation } from "./types";
+
+const CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/";
+const CC_BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0/";
+
+export const locations: HistoricalLocation[] = [
+  {
+    id: "loc-ayutthaya-mahathat",
+    slug: "wat-mahathat-ayutthaya",
+    name: { th: "วัดมหาธาตุ พระนครศรีอยุธยา", en: "Wat Mahathat, Ayutthaya" },
+    province: { th: "พระนครศรีอยุธยา", en: "Phra Nakhon Si Ayutthaya" },
+    latitude: 14.3569,
+    longitude: 100.5675,
+    coordinateNote: "พิกัดของวัดจาก Wikipedia",
+    eraIds: ["ayutthaya"],
+    period: "พุทธศตวรรษที่ 20 เป็นต้นมา",
+    summary: {
+      th: "วัดสำคัญกลางกรุงศรีอยุธยา พระปรางค์ประธานเคยพังลง ได้รับการสร้างใหม่ให้สูงกว่าเดิม และปัจจุบันเหลือเพียงส่วนฐาน",
+    },
+    history: [
+      {
+        th: "พงศาวดารบางฉบับระบุว่าวัดนี้สร้างในสมัยสมเด็จพระบรมราชาธิราชที่ 1 และสมเด็จพระราเมศวรทรงอัญเชิญพระบรมสารีริกธาตุมาบรรจุไว้ใต้ฐานพระปรางค์ประธาน ปีสถาปนายังเป็นข้อถกเถียงระหว่าง พ.ศ. 1917 กับ พ.ศ. 1931",
+      },
+      {
+        th: "ส่วนยอดของพระปรางค์พังลงใน พ.ศ. 2153 และได้รับการบูรณะใน พ.ศ. 2176 โดยก่อยอดใหม่ให้สูงขึ้น เสริมมุขอีกสามด้าน และสร้างปรางค์ขนาดเล็กบนสันหลังคามุขทั้งสี่ทิศ",
+      },
+    ],
+    significance: {
+      th: "เป็นที่ประดิษฐานพระบรมสารีริกธาตุกลางราชธานี และเป็นกรณีศึกษาสำคัญของสถาปัตยกรรมปรางค์อยุธยา เพราะมีทั้งซากอาคาร เอกสารของคณะทูตลังกา และงานวิจัยสถาปัตยกรรมให้เทียบกัน",
+    },
+    currentCondition: {
+      th: "พระปรางค์ประธานพังทลายลงแล้ว ภายในเขตวัดยังมีฐานอาคาร ปรางค์และเจดีย์บริวาร รวมถึงพระพุทธรูปจำนวนมาก",
+    },
+    reconstructionBasis: {
+      th: "งานวิจัยของมหาวิทยาลัยศิลปากรเสนอรูปแบบหลังการบูรณะ พ.ศ. 2176 ว่าเป็นพระปรางค์ห้ายอด หุ้มทองจังโกและปิดทอง โดยใช้เอกสารของคณะทูตลังกาในรัชกาลสมเด็จพระเจ้าอยู่หัวบรมโกศประกอบ",
+    },
+    events: [
+      {
+        yearBE: 1917,
+        dateLabel: "พ.ศ. 1917 หรือ 1931",
+        title: { th: "สถาปนาวัด" },
+        description: {
+          th: "ข้อสันนิษฐานที่ใช้กันทั่วไปคือ พ.ศ. 1917 ในรัชกาลสมเด็จพระบรมราชาธิราชที่ 1 ส่วนงานวิจัยภายหลังเสนอ พ.ศ. 1931 ในรัชกาลสมเด็จพระราเมศวร",
+        },
+        confidence: "INTERPRETATIVE",
+        sourceIds: ["najua-founding"],
+      },
+      {
+        yearBE: 2153,
+        dateLabel: "พ.ศ. 2153",
+        title: { th: "ยอดพระปรางค์พังลง" },
+        description: { th: "เรือนยอดเดิมพังลงในรัชกาลสมเด็จพระเจ้าทรงธรรม" },
+        confidence: "VERIFIED",
+        sourceIds: ["najua-prasat-thong"],
+      },
+      {
+        yearBE: 2176,
+        dateLabel: "พ.ศ. 2176",
+        title: { th: "บูรณะเป็นพระปรางค์ห้ายอด" },
+        description: {
+          th: "สมเด็จพระเจ้าปราสาททองโปรดให้บูรณะใหม่ ยอดสูงกว่าเดิมแต่ยังใช้นพศูลเดิม รูปแบบโดยละเอียดเป็นข้อเสนอจากการศึกษาทางวิชาการ",
+        },
+        confidence: "RECONSTRUCTED",
+        sourceIds: ["najua-prasat-thong"],
+      },
+      {
+        yearBE: 2310,
+        dateLabel: "พ.ศ. 2310",
+        title: { th: "กรุงศรีอยุธยาถูกทำลาย" },
+        description: { th: "กองทัพพม่าเผากรุงศรีอยุธยาและผู้คนต้องทิ้งเมือง ราชธานีไม่ได้สร้างขึ้นใหม่บนพื้นที่เดิม" },
+        confidence: "VERIFIED",
+        sourceIds: ["unesco-silkroad"],
+      },
+    ],
+    photo: {
+      file: "Templo_Mahathat,_Ayutthaya,_Tailandia,_2013-08-23,_DD_06.jpg",
+      hash: "0/03",
+      width: 5366,
+      height: 3578,
+      alt: { th: "ปรางค์อิฐและพระพุทธรูปปางนั่งท่ามกลางซากฐานอาคารในวัดมหาธาตุ อยุธยา" },
+      caption: { th: "ปรางค์และพระพุทธรูปภายในเขตวัด พ.ศ. 2556 องค์ในภาพไม่ใช่พระปรางค์ประธาน" },
+      author: "Diego Delso",
+      license: "CC BY-SA 3.0",
+      licenseUrl: CC_BY_SA_3,
+    },
+    sourceIds: ["najua-prasat-thong", "najua-founding", "prd-ayutthaya", "unesco-ayutthaya", "unesco-silkroad"],
+    currentModelUrl: null,
+    historicalModelUrl: null,
+  },
+  {
+    id: "loc-sukhothai-mahathat",
+    slug: "wat-mahathat-sukhothai",
+    name: { th: "วัดมหาธาตุ สุโขทัย", en: "Wat Mahathat, Sukhothai" },
+    province: { th: "สุโขทัย", en: "Sukhothai" },
+    latitude: 17.0211,
+    longitude: 99.7036,
+    coordinateNote: "พิกัดกลางของอุทยานประวัติศาสตร์สุโขทัยจาก Wikipedia ยังไม่ใช่พิกัดขององค์เจดีย์",
+    eraIds: ["sukhothai"],
+    period: "ราวพุทธศตวรรษที่ 18 เป็นต้นมา",
+    summary: {
+      th: "วัดใจกลางเมืองสุโขทัย มีเจดีย์ประธานทรงพุ่มข้าวบิณฑ์ ล้อมด้วยวิหาร มณฑป โบสถ์ และเจดีย์รายราว 200 องค์",
+    },
+    history: [
+      {
+        th: "วัดมหาธาตุตั้งอยู่กลางเมืองตามคติจักรวาลแบบอินเดียโบราณ กรมศิลปากรกำหนดอายุไว้ราวพุทธศตวรรษที่ 18 กลุ่มอาคารประกอบด้วยเจดีย์ประธาน วิหาร โบสถ์ และมณฑปประดิษฐานพระอัฏฐารส ซึ่งเป็นพระพุทธรูปยืนสูงราว 18 ศอก",
+      },
+      {
+        th: "ศิลาจารึกหลักที่ 1 กล่าวถึงวิหาร พระพุทธรูปทอง และพระอัฏฐารสกลางเมืองสุโขทัย เมื่อมีการฟื้นฟูเมืองเก่าหลัง พ.ศ. 2496 วัดนี้เป็นแห่งแรกที่ได้รับการขุดแต่งและบูรณะ",
+      },
+    ],
+    significance: {
+      th: "เป็นวัดสำคัญกลางเมืองสุโขทัย และเจดีย์ประธานทรงพุ่มข้าวบิณฑ์หรือทรงดอกบัวตูมเป็นรูปแบบเด่นของสถาปัตยกรรมสุโขทัย",
+    },
+    currentCondition: {
+      th: "เป็นโบราณสถานที่ผ่านการขุดแต่งและบูรณะแล้ว เจดีย์ประธานยังคงรูปทรง ส่วนวิหารเหลือฐานและแนวเสาศิลาแลง",
+    },
+    reconstructionBasis: {
+      th: "มีซากอาคารในพื้นที่ จารึก และภาพถ่ายระหว่างการขุดแต่งให้ศึกษา แต่ยังต้องหาแบบสำรวจรังวัดและงานวิจัยเรื่องหลังคาวิหารก่อนเริ่มสร้างแบบจำลอง",
+    },
+    events: [
+      {
+        yearBE: 1701,
+        dateLabel: "ราวพุทธศตวรรษที่ 18",
+        title: { th: "เริ่มมีวัดมหาธาตุ" },
+        description: { th: "อายุโดยประมาณตามข้อมูลของกรมศิลปากร แหล่งอ้างอิงไม่ได้ระบุปีหรือผู้สร้าง" },
+        confidence: "INTERPRETATIVE",
+        sourceIds: ["fad-sukhothai"],
+      },
+      {
+        yearBE: 2496,
+        dateLabel: "หลัง พ.ศ. 2496",
+        title: { th: "ขุดแต่งและบูรณะ" },
+        description: {
+          th: "มีการตั้งคณะกรรมการฟื้นฟูเมืองสุโขทัยใน พ.ศ. 2496 และเริ่มขุดแต่งบูรณะที่วัดมหาธาตุเป็นแห่งแรก",
+        },
+        confidence: "VERIFIED",
+        sourceIds: ["fad-sukhothai", "silpa-excavation"],
+      },
+    ],
+    photo: {
+      file: "Wat_Mahathat_Sukhothai_at_sunset.jpg",
+      hash: "8/8d",
+      width: 5155,
+      height: 3437,
+      alt: { th: "วัดมหาธาตุ สุโขทัย ยามเย็น เจดีย์ประธานและพระพุทธรูปสะท้อนเงาในสระน้ำ" },
+      caption: { th: "เจดีย์ประธานและกลุ่มอาคารมองข้ามสระน้ำยามเย็น" },
+      author: "Supanut Arunoprayote",
+      license: "CC BY 4.0",
+      licenseUrl: CC_BY_4,
+    },
+    sourceIds: ["fad-sukhothai", "silpa-excavation"],
+    currentModelUrl: null,
+    historicalModelUrl: null,
+  },
+  {
+    id: "loc-hariphunchai",
+    slug: "wat-phra-that-hariphunchai",
+    name: { th: "วัดพระธาตุหริภุญชัย", en: "Wat Phra That Hariphunchai" },
+    province: { th: "ลำพูน", en: "Lamphun" },
+    latitude: 18.5775,
+    longitude: 99.0078,
+    coordinateNote: "พิกัดของวัดจาก Wikipedia",
+    eraIds: ["hariphunchai", "lanna"],
+    period: "ราวพุทธศตวรรษที่ 17 เป็นต้นมา",
+    summary: {
+      th: "พระธาตุกลางเมืองลำพูนที่เปลี่ยนรูปทรงมาแล้วหลายครั้ง จากทรงปราสาทสี่เหลี่ยมก่อศิลาแลง สู่เจดีย์ทรงระฆังสีทองในปัจจุบัน",
+    },
+    history: [
+      {
+        th: "พระเจ้าอาทิตยราชทรงสถาปนาพระธาตุในราวพุทธศตวรรษที่ 17 ตำนานกล่าวว่าองค์เดิมเป็นสถูปทรงปราสาทสี่เหลี่ยม มีซุ้มทางเข้าทั้งสี่ด้านและก่อด้วยศิลาแลง",
+      },
+      {
+        th: "หลังพญามังรายยึดเมืองหริภุญชัย องค์พระธาตุได้รับการดัดแปลง แต่แหล่งข้อมูลอธิบายรูปทรงช่วงนี้ไม่ตรงกัน จนถึงราว พ.ศ. 1990 พระเจ้าติโลกราชทรงบูรณะครั้งใหญ่ เสริมองค์พระธาตุให้สูง 92 ศอก ฐานกว้างยาวด้านละ 52 ศอก",
+      },
+    ],
+    significance: {
+      th: "เป็นพระธาตุสำคัญของล้านนาและพระธาตุประจำปีระกา รูปทรงที่ซ้อนกันหลายสมัยทำให้เห็นการเปลี่ยนผ่านจากหริภุญชัยสู่ล้านนาในองค์เดียว",
+    },
+    currentCondition: {
+      th: "ยังเป็นวัดที่ใช้งานอยู่ องค์พระธาตุเป็นเจดีย์ทรงระฆังสีทองในสภาพสมบูรณ์",
+    },
+    reconstructionBasis: {
+      th: "รูปแบบก่อน พ.ศ. 1990 ที่พบในแหล่งข้อมูลมาจากตำนานเป็นหลัก หากสร้างแบบจำลองจึงต้องระบุว่าเป็นการตีความ",
+    },
+    events: [
+      {
+        yearBE: 1601,
+        dateLabel: "ราวพุทธศตวรรษที่ 17",
+        title: { th: "สถาปนาพระธาตุ" },
+        description: { th: "พระเจ้าอาทิตยราชทรงสร้างเพื่อประดิษฐานพระบรมสารีริกธาตุ รูปทรงเดิมทราบจากตำนาน" },
+        confidence: "INTERPRETATIVE",
+        sourceIds: ["payap-hariphunchai"],
+      },
+      {
+        yearBE: 1951,
+        dateLabel: "ราว พ.ศ. 1951",
+        title: { th: "ประดับทององค์พระธาตุ" },
+        description: { th: "มีการประดับทององค์พระธาตุในรัชกาลพระเจ้าแสนเมืองมา" },
+        confidence: "INTERPRETATIVE",
+        sourceIds: ["payap-hariphunchai"],
+      },
+      {
+        yearBE: 1990,
+        dateLabel: "ราว พ.ศ. 1990",
+        title: { th: "บูรณะเป็นรูปทรงปัจจุบัน" },
+        description: {
+          th: "พระเจ้าติโลกราชทรงบูรณะร่วมกับพระมหาเมธังกรเถระ บางแหล่งระบุ พ.ศ. 1986",
+        },
+        confidence: "INTERPRETATIVE",
+        sourceIds: ["payap-hariphunchai", "mgr-hariphunchai"],
+      },
+    ],
+    photo: {
+      file: "Wat_Phra_That_Hariphunchai_(II).jpg",
+      hash: "2/29",
+      width: 4856,
+      height: 3237,
+      alt: { th: "พระธาตุหริภุญชัยสีทองกับวิหารไม้แกะสลักยามพลบค่ำ จังหวัดลำพูน" },
+      caption: { th: "องค์พระธาตุและวิหารยามพลบค่ำ" },
+      author: "Supanut Arunoprayote",
+      license: "CC BY 4.0",
+      licenseUrl: CC_BY_4,
+    },
+    sourceIds: ["payap-hariphunchai", "mgr-hariphunchai"],
+    currentModelUrl: null,
+    historicalModelUrl: null,
+  },
+];
