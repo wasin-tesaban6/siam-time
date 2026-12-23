@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { filterLocations, getProvince, pickFeatured, provinces, searchProvinces } from "@/data";
 import { eras } from "@/data/eras";
@@ -19,6 +19,22 @@ describe("ข้อมูลประวัติศาสตร์", () => {
     expect(() => parseCatalog({ sources, eras, locations: [{ ...first, sourceIds: [] }] })).toThrow();
     expect(() => parseCatalog({ sources, eras, locations: [{ ...first, sourceIds: ["missing"] }] })).toThrow();
     expect(() => parseCatalog({ sources: [{ ...sources[0], url: "javascript:alert(1)" }], eras, locations })).toThrow();
+  });
+
+  it("ทุกสถานที่มีแบบจำลองปัจจุบันกับอดีต ไฟล์ครบ และเรียงตามเวลา", () => {
+    for (const l of locations) {
+      const kinds = l.models.map((m) => m.kind);
+      expect(kinds.filter((k) => k === "current"), l.slug).toHaveLength(1);
+      expect(kinds.at(-1), l.slug).toBe("current");
+      expect(kinds, l.slug).toContain("historical");
+      l.models.forEach((m, i) => {
+        if (m.endBE !== null) expect(m.endBE, m.id).toBeGreaterThan(m.startBE);
+        if (i > 0) expect(m.startBE, m.id).toBeGreaterThan(l.models[i - 1].startBE);
+        const folder = m.url.slice(0, m.url.lastIndexOf("/"));
+        for (const file of [m.url, m.liteUrl, m.url.replace(/glb$/, "webp"), `${folder}/site.glb`, `${folder}/site-lite.glb`])
+          expect(existsSync(`public${file}`), file).toBe(true);
+      });
+    }
   });
 
   it("id และ slug ไม่ซ้ำ", () => {
@@ -90,8 +106,8 @@ describe("การค้นหา", () => {
     expect(slugs({})).toHaveLength(locations.length);
   });
 
-  it("หน้าแรกเลือกสถานที่ที่มีแบบจำลองก่อน และไม่ซ้ำจังหวัด", () => {
-    const featured = pickFeatured(locations, 3);
-    expect(featured.map((l) => l.slug)).toEqual(["wat-mahathat-ayutthaya", "wat-pa-sak-chiang-saen", "wat-mahathat-sukhothai"]);
+  it("หน้าแรกเลือกจังหวัดละแห่ง", () => {
+    const featured = pickFeatured(locations, 4);
+    expect(featured.map((l) => l.slug)).toEqual(["wat-mahathat-ayutthaya", "wat-mahathat-sukhothai", "wat-phra-that-hariphunchai", "wat-pa-sak-chiang-saen"]);
   });
 });

@@ -70,7 +70,7 @@ docs/                   คู่มือ Supabase และหลักฐา�
 ## ที่มาของข้อมูลและภาพ
 
 - ขอบเขตจังหวัด: Natural Earth 1:10m Admin 1 (สาธารณสมบัติ) ย่อรายละเอียดด้วย mapshaper ไม่ใช่แนวเขตทางกฎหมาย
-- โมเดลและพื้นผิว: สร้างขึ้นใหม่ในโปรเจกต์นี้ทั้งหมด ดู [วัดมหาธาตุ](docs/reconstruction-mahathat.md) และ [วัดป่าสัก](docs/reconstruction-pa-sak.md)
+- โมเดลและพื้นผิว: สร้างขึ้นใหม่ในโปรเจกต์นี้ทั้งหมด ดู [วัดมหาธาตุ](docs/reconstruction-mahathat.md) [วัดป่าสัก](docs/reconstruction-pa-sak.md) และ [อีก 9 แห่ง](docs/reconstruction-sites.md)
 - ภาพถ่ายจาก Wikimedia Commons ต้องคงเครดิตไว้
   - วัดมหาธาตุ อยุธยา: Diego Delso, CC BY-SA 3.0
   - วัดมหาธาตุ สุโขทัย และวัดพระธาตุหริภุญชัย: Supanut Arunoprayote, CC BY 4.0

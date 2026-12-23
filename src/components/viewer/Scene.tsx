@@ -173,10 +173,11 @@ export function Scene({ ref, site, states, shared, staging, targetId, compare, s
     }
   }, [states, gl, camera, scene, invalidate]);
 
-  const frameView = (historical: boolean, duration: number) => {
+  const frameView = (id: string, duration: number) => {
     const orbit = controls.current;
     if (!orbit) return;
-    const view = historical ? staging.past : staging.present;
+    const historical = states.find((s) => s.id === id)?.historical;
+    const view = staging.views?.[id] ?? (historical ? staging.past : staging.present);
     const target = new THREE.Vector3(...view.target);
     const offset = new THREE.Vector3(...view.offset);
     // จอแนวตั้งต้องถอยกล้องเพิ่มเพื่อให้เห็นทั้งองค์
@@ -211,7 +212,7 @@ export function Scene({ ref, site, states, shared, staging, targetId, compare, s
     if (!previous || previous === next || reducedMotion) {
       const changed = previous !== next;
       settle();
-      if (changed) frameView(next.historical, 0);
+      if (changed) frameView(next.id, 0);
       return;
     }
 
@@ -221,7 +222,7 @@ export function Scene({ ref, site, states, shared, staging, targetId, compare, s
     previous.uniforms.uVisibility.value = rising ? Visibility.AboveFront : Visibility.BelowFront;
     shared.uFront.value = rising ? FRONT_MIN : staging.frontMax;
     dust.visible = true;
-    frameView(next.historical, TRAVEL_SECONDS * 0.85);
+    frameView(next.id, TRAVEL_SECONDS * 0.85);
 
     const progress = { t: 0 };
     const startEra = era.current.value;
@@ -250,14 +251,14 @@ export function Scene({ ref, site, states, shared, staging, targetId, compare, s
 
   // จัดกล้องครั้งแรก
   useEffect(() => {
-    frameView(era.current.value > 0.5, 0);
+    frameView(targetId, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => invalidate(), [compare, invalidate]);
 
   useImperativeHandle(ref, () => ({
-    resetCamera: () => frameView(era.current.value > 0.5, 0),
+    resetCamera: () => frameView(targetId, 0),
     zoom: (factor) => {
       const orbit = controls.current;
       if (!orbit) return;

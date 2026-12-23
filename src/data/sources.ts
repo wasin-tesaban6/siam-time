@@ -122,6 +122,12 @@ export const sources: Source[] = [
     url: "https://library.payap.ac.th/webin/NTIC/province/images/pdf/พระบรมธาตุดอยตุง_จังหวัดเชียงราย.pdf",
   },
   {
+    id: "asa-doi-tung",
+    title: "พระธาตุดอยตุง จังหวัดเชียงราย (รางวัลอนุรักษ์ศิลปสถาปัตยกรรมดีเด่น พ.ศ. 2552)",
+    publisher: "สมาคมสถาปนิกสยาม ในพระบรมราชูปถัมภ์",
+    url: "https://asaconservationaward.com/index.php/2016-06-13-15-22-21/temple2552/219-governor-watphrathatdoitung-chiangrai-province",
+  },
+  {
     id: "mfu-phra-kaew",
     title: "วัดพระแก้ว",
     publisher: "ฐานข้อมูลเชียงราย มหาวิทยาลัยแม่ฟ้าหลวง",

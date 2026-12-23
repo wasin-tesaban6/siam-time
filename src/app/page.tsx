@@ -12,7 +12,7 @@ export default async function HomePage() {
   const catalog = await getCatalog();
   const { locations } = catalog;
   const heroLocation = locations.find((l) => l.slug === "wat-mahathat-sukhothai") ?? locations[0];
-  const featured = pickFeatured(locations, 3);
+  const featured = pickFeatured(locations.filter((l) => l !== heroLocation), 3);
   return (
     <>
       <Hero location={heroLocation} />

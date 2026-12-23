@@ -106,6 +106,17 @@ def make():
     grain = np.sin((x * 40 + 0.4 * noise(9, 2.4, 1, 20)) * 2 * np.pi)
     w = np.broadcast_to(rgb(104, 34, 24), (N, N, 3)) * (1 + 0.10 * grain + 0.05 * fine)[..., None]
     out["red_wood"] = (w, normal_map(0.15 * grain, 1.0), 0.6 + 0 * fine)
+
+    # ศิลาแลง ก้อนใหญ่ผิวพรุน
+    face, tone, mortar = bricks(5, 9, 0.05, 31, 0.10)
+    pore = step(noise(12, 0.6, 40, 400), 0.9, 1.9)
+    l = mix(np.broadcast_to(rgb(112, 66, 44), (N, N, 3)), np.broadcast_to(rgb(150, 96, 62), (N, N, 3)), tone) * (1 + 0.10 * mid - 0.32 * pore)[..., None]
+    l = mix(l, np.broadcast_to(rgb(66, 54, 44), (N, N, 3)), np.clip(mortar * 0.7 + step(big + 0.35 * mid, 0.4, 2.0) * 0.5, 0, 1))
+    out["laterite"] = (l, normal_map(face * 0.8 + 0.22 * mid - 0.35 * pore, 2.0), 0.95 + 0 * fine)
+
+    # ผิวน้ำนิ่ง
+    a = np.broadcast_to(rgb(52, 70, 66), (N, N, 3)) * (1 + 0.05 * big)[..., None]
+    out["water"] = (a, normal_map(0.10 * noise(13, 2.2, 4, 60), 0.5), 0.12 + 0 * fine)
     return {k: (np.clip(a, 0, 1), b, np.broadcast_to(np.clip(r, 0, 1), (N, N))) for k, (a, b, r) in out.items()}
 
 

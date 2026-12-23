@@ -22,11 +22,9 @@ export function pickSources(sources: Source[], ids: string[]): Source[] {
   return ids.flatMap((id) => sources.find((s) => s.id === id) ?? []);
 }
 
-/** เลือกสถานที่ขึ้นหน้าแรก: ที่มีแบบจำลองก่อน แล้วเติมด้วยจังหวัดที่ยังไม่ซ้ำ */
+/** เลือกสถานที่ขึ้นหน้าแรก จังหวัดละแห่ง */
 export function pickFeatured(all: HistoricalLocation[], limit: number): HistoricalLocation[] {
-  const picked = all.filter((l) => l.models.length > 0);
-  for (const l of all) if (!picked.some((p) => p.provinceCode === l.provinceCode)) picked.push(l);
-  return picked.slice(0, limit);
+  return all.filter((l, i) => all.findIndex((o) => o.provinceCode === l.provinceCode) === i).slice(0, limit);
 }
 
 export interface LocationFilter {

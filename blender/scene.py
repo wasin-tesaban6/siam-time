@@ -7,7 +7,7 @@ import numpy as np
 import textures
 from geometry import Mesh, noise3
 
-TILE = {"lining": 3.0, "ruin_brick": 3.1, "stucco": 6.0, "gold": 3.6, "roof_tile": 3.4, "paving": 3.6, "grass": 9.0, "red_wood": 3.0}
+TILE = {"lining": 3.0, "ruin_brick": 3.1, "stucco": 6.0, "gold": 3.6, "roof_tile": 3.4, "paving": 3.6, "grass": 9.0, "red_wood": 3.0, "laterite": 3.6, "water": 14.0}
 METAL = {"gold": 0.92}
 
 
@@ -123,7 +123,7 @@ def to_object(name, mesh, mats, tint=True):
             # รวมจุดที่ตำแหน่งตรงกันเพื่อให้แสงต่อเนื่อง UV เก็บต่อมุมหน้าจึงไม่เสีย
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0008)
             bmesh.ops.dissolve_degenerate(bm, dist=0.0005, edges=bm.edges)
-        if mat not in ("leaves", "roof_tile", "lining", "grass", "paving"):
+        if mat not in ("leaves", "roof_tile", "lining", "grass", "paving", "water"):
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         bm.to_mesh(me)
         bm.free()
