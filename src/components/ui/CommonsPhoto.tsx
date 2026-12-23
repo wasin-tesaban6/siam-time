@@ -58,7 +58,7 @@ export function CommonsPhoto({ photo, sizes, className = "", priority = false }:
       decoding="async"
       onError={() => setFailed(true)}
       // ภาพแนวตั้งมักเป็นเจดีย์ ให้เห็นส่วนยอดเมื่อถูกครอบเป็นแนวนอน
-      className={`object-cover ${photo.height > photo.width ? "object-[50%_12%]" : ""} ${className}`}
+      className={`object-cover ${photo.height > photo.width ? "object-[50%_12%]!" : ""} ${className}`}
     />
   );
 }
