@@ -1,9 +1,12 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { CommonsPhoto as Photo } from "@/data/types";
 import { localize } from "@/i18n";
 import { COMMONS_WIDTHS, commonsThumb } from "./commons";
+
+/** Wikimedia จำกัดความถี่ต่อเครือข่าย จึงรอแล้วลองใหม่ก่อนแสดงข้อความแทนภาพ (มิลลิวินาที) */
+const RETRY_DELAYS = [2500, 9000];
 
 interface Props {
   photo: Photo;
@@ -14,7 +17,17 @@ interface Props {
 
 export function CommonsPhoto({ photo, sizes, className = "", priority = false }: Props) {
   const [failed, setFailed] = useState(false);
+  const [retries, setRetries] = useState(0);
   const alt = localize(photo.alt);
+
+  useEffect(() => {
+    if (!failed || retries >= RETRY_DELAYS.length) return;
+    const timer = setTimeout(() => {
+      setRetries(retries + 1);
+      setFailed(false);
+    }, RETRY_DELAYS[retries]);
+    return () => clearTimeout(timer);
+  }, [failed, retries]);
 
   // รูปจาก SSR อาจโหลดล้มเหลวก่อน hydrate ทำให้ onError ไม่ถูกเรียก จึงตรวจซ้ำตอน mount
   const checkLoaded = useCallback((img: HTMLImageElement | null) => {
@@ -44,7 +57,8 @@ export function CommonsPhoto({ photo, sizes, className = "", priority = false }:
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
+      // ภาพแนวตั้งมักเป็นเจดีย์ ให้เห็นส่วนยอดเมื่อถูกครอบเป็นแนวนอน
+      className={`object-cover ${photo.height > photo.width ? "object-[50%_12%]" : ""} ${className}`}
     />
   );
 }
