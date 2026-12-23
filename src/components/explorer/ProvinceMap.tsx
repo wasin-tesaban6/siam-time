@@ -1,17 +1,31 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Map as MapLibre, Marker, setWorkerUrl, type LngLatBoundsLike } from "maplibre-gl";
+import { Map as MapLibre, Marker, setWorkerUrl, type ExpressionSpecification, type LngLatBoundsLike } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
-import { getProvince, provinces } from "@/data";
+import { getProvince, provinces, type HistoricalLocation } from "@/data";
 import { getMessages, localize } from "@/i18n";
+import { clusterPoints, visibleLabels, type Cluster } from "./cluster";
 import { colors, PROVINCES_URL, THAILAND_BOUNDS, type MapProps } from "./map-types";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 const LABEL_ZOOM = 6.6;
+const SITE_NAME_ZOOM = 7.4;
+const MAX_ZOOM = 14.5;
+const CLUSTER_DISTANCE = 34;
 const SOURCE = "provinces";
 const motion = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900);
+const fillColor = (selected: string): ExpressionSpecification => [
+  "case",
+  ["boolean", ["feature-state", "selected"], false], selected,
+  ["boolean", ["feature-state", "hover"], false], colors.hover,
+  ["boolean", ["feature-state", "hasSites"], false], colors.landWithSites,
+  colors.land,
+];
+/** จอเล็กมีแผงข้อมูลบังครึ่งล่าง จึงเว้นที่ด้านล่างไว้ */
+const mapPadding = (map: MapLibre, wide: number) =>
+  window.matchMedia("(max-width: 63.99rem)").matches ? { top: 24, left: 24, right: 24, bottom: map.getContainer().clientHeight * 0.5 } : wide;
 
 export default function ProvinceMap({ locations, selectedLocationId, provinceCode, onSelectLocation, onSelectProvince, onError }: MapProps & { onError: () => void }) {
   const t = getMessages().explorer;
@@ -41,13 +55,8 @@ export default function ProvinceMap({ locations, selectedLocationId, provinceCod
               type: "fill",
               source: SOURCE,
               paint: {
-                "fill-color": [
-                  "case",
-                  ["boolean", ["feature-state", "selected"], false], colors.selected,
-                  ["boolean", ["feature-state", "hover"], false], colors.hover,
-                  ["boolean", ["feature-state", "hasSites"], false], colors.landWithSites,
-                  colors.land,
-                ],
+                // ซูมใกล้แล้วลดสีของจังหวัดที่เลือกลง ไม่ให้ทองเต็มจอ
+                "fill-color": ["interpolate", ["linear"], ["zoom"], 9, fillColor(colors.selected), 11, fillColor(colors.landWithSites)],
               },
             },
             { id: "line", type: "line", source: SOURCE, paint: { "line-color": colors.line, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 8, 1.6] } },
@@ -58,7 +67,7 @@ export default function ProvinceMap({ locations, selectedLocationId, provinceCod
         fitBoundsOptions: { padding: 24 },
         maxBounds: [[88, 0], [115, 26]],
         minZoom: 3.5,
-        maxZoom: 11,
+        maxZoom: MAX_ZOOM,
         attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
@@ -112,44 +121,87 @@ export default function ProvinceMap({ locations, selectedLocationId, provinceCod
     };
   }, []);
 
-  // จุดสถานที่
   useEffect(() => {
     if (!map) return;
-    const markers = locations.map((l) => {
-      const button = document.createElement("button");
-      const active = l.id === selectedLocationId;
-      button.type = "button";
-      button.className = "site-marker";
-      button.setAttribute("aria-label", `${localize(l.name)} ${localize(getProvince(l.provinceCode).name)}`);
-      button.setAttribute("aria-pressed", String(active));
-      button.innerHTML = '<span class="site-marker-dot"></span>';
-      const label = document.createElement("span");
-      label.className = "site-marker-name";
-      label.textContent = localize(getProvince(l.provinceCode).name);
-      button.append(label);
-      button.addEventListener("click", (e) => {
-        e.stopPropagation();
-        handlers.current.onSelectLocation(l.id);
-      });
-      return new Marker({ element: button, anchor: "left", offset: [-22, 0] }).setLngLat([l.longitude, l.latitude]).addTo(map);
-    });
     const codes = [...new Set(locations.map((l) => l.provinceCode))];
     for (const id of codes) map.setFeatureState({ source: SOURCE, id }, { hasSites: true });
     return () => {
-      markers.forEach((m) => m.remove());
       if (map.getSource(SOURCE)) for (const id of codes) map.setFeatureState({ source: SOURCE, id }, { hasSites: false });
     };
-  }, [map, locations, selectedLocationId]);
+  }, [map, locations]);
+
+  // จุดสถานที่ จัดกลุ่มใหม่ทุกครั้งที่ระดับซูมเปลี่ยน
+  useEffect(() => {
+    if (!map) return;
+    let markers: Marker[] = [];
+
+    const openCluster = (cluster: Cluster<HistoricalLocation>) => {
+      const { items } = cluster;
+      const code = items[0].provinceCode;
+      if (items.length === 1) return handlers.current.onSelectLocation(items[0].id);
+      // กดกลุ่มครั้งแรกเปิดรายชื่อของจังหวัด กดอีกครั้งจึงซูมเข้าไปแยกจุด
+      if (code !== provinceCode && items.every((l) => l.provinceCode === code)) return handlers.current.onSelectProvince(code);
+      const lons = items.map((l) => l.longitude);
+      const lats = items.map((l) => l.latitude);
+      map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: mapPadding(map, 90), maxZoom: MAX_ZOOM, duration: motion() });
+    };
+
+    const draw = () => {
+      const focused = document.activeElement?.closest<HTMLElement>(".site-marker")?.dataset.key;
+      markers.forEach((m) => m.remove());
+      const clusters = clusterPoints(locations, (l) => map.project([l.longitude, l.latitude]), CLUSTER_DISTANCE);
+      const isActive = (c: Cluster<HistoricalLocation>) => c.items.some((l) => l.id === selectedLocationId);
+      clusters.sort((a, b) => Number(isActive(b)) - Number(isActive(a)));
+      const near = map.getZoom() >= SITE_NAME_ZOOM;
+      const buttons = clusters.map((cluster) => {
+        const { items } = cluster;
+        const provinceNames = [...new Set(items.map((l) => localize(getProvince(l.provinceCode).name)))];
+        const active = items.find((l) => l.id === selectedLocationId);
+        const single = items.length === 1 ? items[0] : null;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "site-marker";
+        button.dataset.key = items[0].id;
+        button.setAttribute("aria-pressed", String(Boolean(active)));
+        const dot = document.createElement("span");
+        dot.className = "site-marker-dot";
+        if (!single) dot.dataset.count = String(items.length);
+        const label = document.createElement("span");
+        label.className = "site-marker-name";
+        const siteName = active ?? single;
+        label.textContent = near && siteName ? localize(siteName.name) : near && provinceCode ? t.sites(items.length) : provinceNames.join(", ");
+        button.setAttribute("aria-label", single ? [...new Set([...localize(single.name).split(" "), provinceNames[0]])].join(" ") : `${active ? `${localize(active.name)} ` : ""}${provinceNames.join(", ")} ${t.sites(items.length)}`);
+        button.append(dot, label);
+        button.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openCluster(cluster);
+        });
+        return { button, label };
+      });
+      markers = buttons.map(({ button }, i) => new Marker({ element: button, anchor: "left", offset: [-22, 0] }).setLngLat(map.unproject([clusters[i].x, clusters[i].y])).addTo(map));
+      const shown = visibleLabels(clusters.map(({ x, y }, i) => ({ x, y, width: buttons[i].label.offsetWidth })));
+      buttons.forEach(({ button, label }, i) => {
+        label.hidden = !shown[i];
+        if (button.dataset.key === focused) button.focus({ preventScroll: true });
+      });
+    };
+
+    draw();
+    map.on("zoomend", draw);
+    return () => {
+      map.off("zoomend", draw);
+      markers.forEach((m) => m.remove());
+    };
+  }, [map, locations, selectedLocationId, provinceCode, t]);
 
   // จังหวัดที่เลือก
   useEffect(() => {
     if (!map) return;
     map.setFilter("selected-line", ["==", ["get", "code"], provinceCode ?? ""]);
     if (provinceCode) map.setFeatureState({ source: SOURCE, id: provinceCode }, { selected: true });
-    const mobile = window.matchMedia("(max-width: 63.99rem)").matches;
     const bounds = provinceCode ? getProvince(provinceCode).bounds : THAILAND_BOUNDS;
     map.fitBounds(bounds as LngLatBoundsLike, {
-      padding: provinceCode ? (mobile ? { top: 24, left: 24, right: 24, bottom: map.getContainer().clientHeight * 0.5 } : 90) : 24,
+      padding: provinceCode ? mapPadding(map, 90) : 24,
       maxZoom: 8.6,
       duration: motion(),
     });
@@ -157,6 +209,16 @@ export default function ProvinceMap({ locations, selectedLocationId, provinceCod
       if (provinceCode && map.getSource(SOURCE)) map.setFeatureState({ source: SOURCE, id: provinceCode }, { selected: false });
     };
   }, [map, provinceCode]);
+
+  // เลือกจากรายชื่อขณะซูมอยู่ที่อื่น ให้เลื่อนไปหาจุดนั้น
+  useEffect(() => {
+    const location = locations.find((l) => l.id === selectedLocationId);
+    if (!map || !location || map.getZoom() < SITE_NAME_ZOOM) return;
+    const center: [number, number] = [location.longitude, location.latitude];
+    if (!map.getBounds().contains(center)) map.easeTo({ center, padding: mapPadding(map, 0), duration: motion() });
+    // ทำเฉพาะตอนเปลี่ยนสถานที่ที่เลือก
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, selectedLocationId]);
 
   const controls = [
     { label: t.zoomIn, path: "M12 5v14M5 12h14", action: () => map?.zoomIn({ duration: motion() / 3 }) },

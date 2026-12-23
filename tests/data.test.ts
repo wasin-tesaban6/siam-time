@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { filterLocations, getProvince, provinces, searchProvinces } from "@/data";
+import { filterLocations, getProvince, pickFeatured, provinces, searchProvinces } from "@/data";
 import { eras } from "@/data/eras";
 import { locations } from "@/data/locations";
 import { parseCatalog } from "@/data/schema";
@@ -84,8 +84,14 @@ describe("การค้นหา", () => {
   });
 
   it("กรองตามยุคร่วมกับคำค้น", () => {
-    expect(slugs({ eraId: "lanna" })).toEqual(["wat-phra-that-hariphunchai"]);
+    expect(slugs({ eraId: "lanna", query: "ลำพูน" })).toEqual(["wat-phra-that-hariphunchai"]);
+    expect(slugs({ eraId: "lanna", provinceCode: "TH-57" })).toHaveLength(8);
     expect(slugs({ eraId: "ayutthaya", query: "สุโขทัย" })).toEqual([]);
     expect(slugs({})).toHaveLength(locations.length);
+  });
+
+  it("หน้าแรกเลือกสถานที่ที่มีแบบจำลองก่อน และไม่ซ้ำจังหวัด", () => {
+    const featured = pickFeatured(locations, 3);
+    expect(featured.map((l) => l.slug)).toEqual(["wat-mahathat-ayutthaya", "wat-pa-sak-chiang-saen", "wat-mahathat-sukhothai"]);
   });
 });

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getProvince, pickEras, type Era, type HistoricalLocation, type Province } from "@/data";
 import { getMessages, localize } from "@/i18n";
 import { CommonsPhoto } from "@/components/ui/CommonsPhoto";
+import { PhotoCredit } from "@/components/ui/PhotoCredit";
 
 const linkStyle = "min-h-11 text-gold-deep underline underline-offset-8";
 
@@ -44,6 +45,9 @@ export function InformationPanel({ eras, locations, results, provinceResults, pr
           {t.back}
         </button>
         <CommonsPhoto photo={selected.photo} sizes="(min-width: 64rem) 24rem, 100vw" className="aspect-[3/2] w-full" />
+        <p className="mt-1 text-xs text-stone-deep">
+          <PhotoCredit photo={selected.photo} />
+        </p>
         <h2 className="mt-4 text-2xl">{localize(selected.name)}</h2>
         <p className="text-stone-deep">{t.provinceHeading(localize(getProvince(selected.provinceCode).name))}</p>
         <p className="text-stone-deep">

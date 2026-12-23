@@ -1,9 +1,8 @@
-import type { HistoricalLocation } from "./types";
+import type { HistoricalLocation } from "../types";
+import { CC_BY_4, CC_BY_SA_3 } from "./licenses";
 
-const CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/";
-const CC_BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0/";
-
-export const locations: HistoricalLocation[] = [
+/** สถานที่นำร่อง อยุธยา สุโขทัย ลำพูน */
+export const pilotLocations: HistoricalLocation[] = [
   {
     id: "loc-ayutthaya-mahathat",
     slug: "wat-mahathat-ayutthaya",

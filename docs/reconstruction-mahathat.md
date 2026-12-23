@@ -35,7 +35,7 @@
 ```bash
 pip install bpy numpy
 python blender/build_mahathat.py /tmp/model --preview
-blender/optimize.sh /tmp/model public/models/mahathat
+blender/optimize.sh /tmp/model mahathat
 ```
 
 ภาพนิ่งสำรอง `current.webp`, `original.webp`, `restored.webp` จับจากฉาก 3 มิติบนเว็บ ต้องจับใหม่เมื่อแก้โมเดล

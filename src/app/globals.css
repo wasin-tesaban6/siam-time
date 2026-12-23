@@ -90,7 +90,7 @@
     color: var(--color-gold);
     z-index: 1;
   }
-  .site-marker-dot { width: 44px; height: 44px; display: grid; place-items: center; }
+  .site-marker-dot { position: relative; width: 44px; height: 44px; display: grid; place-items: center; }
   .site-marker-dot::before {
     content: "";
     width: 15px;
@@ -99,8 +99,12 @@
     background: var(--color-gold);
     border: 2px solid var(--color-navy);
   }
+  .site-marker-dot[data-count]::after { content: attr(data-count); position: absolute; color: var(--color-navy); font-size: 0.875rem; font-weight: 600; line-height: 1; }
+  .site-marker-dot[data-count]::before { width: 23px; height: 23px; }
   .site-marker[aria-pressed="true"] .site-marker-dot::before { background: var(--color-cream); outline: 2px solid var(--color-gold); }
+  .site-marker-name[hidden] { display: none; }
   .site-marker-name {
+    white-space: nowrap;
     margin-left: -6px;
     padding-inline: 0.35rem;
     background: var(--color-navy);

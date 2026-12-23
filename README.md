@@ -56,12 +56,12 @@ docs/                   คู่มือ Supabase และหลักฐา�
 ## เพิ่มสถานที่
 
 1. เพิ่มแหล่งอ้างอิงใน `src/data/sources.ts`
-2. เพิ่มสถานที่ใน `src/data/locations.ts` ทุกเหตุการณ์ต้องมี `sourceIds` และ `confidence`
+2. เพิ่มสถานที่ใน `src/data/locations/<จังหวัด>.ts` แล้วต่อท้ายใน `index.ts` ของโฟลเดอร์เดียวกัน ทุกเหตุการณ์ต้องมี `sourceIds` และ `confidence`
 3. รัน `npm run db:seed-file` และ `npm test`
 
 ถ้าเชื่อม Supabase แล้วให้เพิ่มผ่าน Supabase ตาม [docs/supabase.md](docs/supabase.md)
 
-สถานที่ที่มีโมเดลต้องมีไฟล์ `site.glb`, `site-lite.glb` และภาพนิ่ง `.webp` ชื่อเดียวกับโมเดลในโฟลเดอร์เดียวกัน
+สถานที่ที่มีโมเดลต้องมีไฟล์ `site.glb`, `site-lite.glb` และภาพนิ่ง `.webp` ชื่อเดียวกับโมเดลในโฟลเดอร์เดียวกัน และกำหนดมุมกล้องกับระยะของฉากใน `src/components/viewer/staging.ts`
 
 ## เพิ่มภาษาอังกฤษ
 
@@ -70,7 +70,8 @@ docs/                   คู่มือ Supabase และหลักฐา�
 ## ที่มาของข้อมูลและภาพ
 
 - ขอบเขตจังหวัด: Natural Earth 1:10m Admin 1 (สาธารณสมบัติ) ย่อรายละเอียดด้วย mapshaper ไม่ใช่แนวเขตทางกฎหมาย
-- โมเดลและพื้นผิว: สร้างขึ้นใหม่ในโปรเจกต์นี้ทั้งหมด ดู [docs/reconstruction-mahathat.md](docs/reconstruction-mahathat.md)
+- โมเดลและพื้นผิว: สร้างขึ้นใหม่ในโปรเจกต์นี้ทั้งหมด ดู [วัดมหาธาตุ](docs/reconstruction-mahathat.md) และ [วัดป่าสัก](docs/reconstruction-pa-sak.md)
 - ภาพถ่ายจาก Wikimedia Commons ต้องคงเครดิตไว้
   - วัดมหาธาตุ อยุธยา: Diego Delso, CC BY-SA 3.0
   - วัดมหาธาตุ สุโขทัย และวัดพระธาตุหริภุญชัย: Supanut Arunoprayote, CC BY 4.0
+  - จังหวัดเชียงราย: Chainwit., Supanut Arunoprayote และ lopsura รายละเอียดอยู่ใน `src/data/locations/chiang-rai.ts`

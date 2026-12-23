@@ -1,8 +1,7 @@
 import * as THREE from "three";
 
-/** ช่วงความสูง (เมตร) ที่แนวฟื้นฟูเคลื่อนผ่าน ครอบคลุมยอดนพศูลสูงสุด 50 เมตร */
+/** ความสูงเริ่มต้นของแนวฟื้นฟู (เมตร) อยู่ใต้พื้นเล็กน้อย */
 export const FRONT_MIN = -4;
-export const FRONT_MAX = 56;
 
 export const Visibility = { All: 0, BelowFront: 1, AboveFront: -1 } as const;
 

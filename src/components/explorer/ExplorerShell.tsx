@@ -85,9 +85,10 @@ export function ExplorerShell({ eras, locations, initialEra, initialProvince }: 
         </p>
       </section>
 
+      {/* มุมโค้งบนมือถือกันไม่ให้ Chrome ตัดภาพแผนที่ส่วนบนทิ้งเมื่อแผงทับ canvas */}
       <aside
         aria-label={t.panel}
-        className={`absolute inset-x-0 bottom-0 z-10 flex flex-col bg-cream text-charcoal transition-transform duration-300 lg:static lg:h-full lg:min-h-0 lg:translate-y-0 ${selected ? "h-[72%]" : "h-[48%]"} ${sheetOpen ? "translate-y-0" : "translate-y-[calc(100%-6.5rem)]"}`}
+        className={`absolute inset-x-0 bottom-0 z-10 flex flex-col bg-cream text-charcoal transition-transform duration-300 max-lg:rounded-t-lg lg:static lg:h-full lg:min-h-0 lg:translate-y-0 ${selected ? "h-[72%]" : "h-[48%]"} ${sheetOpen ? "translate-y-0" : "translate-y-[calc(100%-6.5rem)]"}`}
       >
         <button
           type="button"

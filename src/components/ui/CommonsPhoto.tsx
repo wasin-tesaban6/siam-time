@@ -35,7 +35,7 @@ export function CommonsPhoto({ photo, sizes, className = "", priority = false }:
     <img
       ref={checkLoaded}
       src={commonsThumb(photo, 960)}
-      srcSet={COMMONS_WIDTHS.map((w) => `${commonsThumb(photo, w)} ${w}w`).join(", ")}
+      srcSet={COMMONS_WIDTHS.filter((w) => w < photo.width).map((w) => `${commonsThumb(photo, w)} ${w}w`).join(", ")}
       sizes={sizes}
       width={photo.width}
       height={photo.height}

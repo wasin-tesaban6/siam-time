@@ -7,6 +7,7 @@ import { getMessages } from "@/i18n";
 import { detectCapabilities } from "./capabilities";
 import { Icon } from "./Icon";
 import { Scene, type SceneHandle } from "./Scene";
+import { getStaging } from "./staging";
 import { StateDescription } from "./StateDescription";
 import { StillViewer } from "./StillViewer";
 import { TimeAxis } from "./TimeAxis";
@@ -169,6 +170,7 @@ function Viewer({ name, models, sources, siteUrl, siteLiteUrl }: Props) {
                   site={site}
                   states={states}
                   shared={shared}
+                  staging={getStaging(current.url)}
                   targetId={isLoaded(selectedId) ? selectedId : settledId}
                   compare={canCompare && lastPastId ? { currentId: current.id, historicalId: lastPastId } : null}
                   splitRef={splitRef}

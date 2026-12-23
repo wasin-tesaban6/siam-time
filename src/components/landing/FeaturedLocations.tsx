@@ -23,7 +23,7 @@ function Item({ location, large = false }: { location: HistoricalLocation; large
   );
 }
 
-export function FeaturedLocations({ locations }: { locations: HistoricalLocation[] }) {
+export function FeaturedLocations({ locations, total }: { locations: HistoricalLocation[]; total: number }) {
   const t = getMessages().featured;
   const [first, ...rest] = locations;
   return (
@@ -37,6 +37,9 @@ export function FeaturedLocations({ locations }: { locations: HistoricalLocation
             <Item key={l.id} location={l} />
           ))}
         </div>
+        <Link href="/explore" className="mt-10 inline-flex min-h-11 items-center text-gold-deep underline underline-offset-8 hover:text-charcoal">
+          {t.all(total)}
+        </Link>
       </div>
     </section>
   );
