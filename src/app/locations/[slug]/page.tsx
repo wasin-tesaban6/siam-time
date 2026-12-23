@@ -127,7 +127,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
           </div>
         </div>
       </section>
-      <SiteFooter locations={locations} />
+      <SiteFooter locations={[location]} />
     </>
   );
 }
